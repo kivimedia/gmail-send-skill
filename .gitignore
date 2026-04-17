@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Temp MIME files the tool might leave around during local dev
+*.eml
+
+# OS cruft
+.DS_Store
+Thumbs.db

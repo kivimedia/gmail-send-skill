@@ -1,0 +1,15 @@
+# Default: let git auto-normalize line endings
+* text=auto
+
+# Scripts must have LF endings or they'll fail on Linux/macOS
+# (the shebang line `#!/usr/bin/env bash\r` resolves to `bash\r` which doesn't exist)
+*.sh text eol=lf
+*.py text eol=lf
+
+# Markdown can stay platform-native
+*.md text
+
+# Don't touch binary files
+*.pdf binary
+*.png binary
+*.jpg binary
