@@ -4,6 +4,18 @@
 
 A read-write CLI that lets any agent (Claude Code, Cursor, Copilot, or a shell script) send Gmail with file attachments, reliably, across platforms.
 
+## What you get that `gws` alone doesn't
+
+| Need | `gws gmail +send` | `gmail-send` |
+|---|---|---|
+| Send a PDF, DOCX, XLSX, or image | Not supported. `--help` points you at "the raw API." | One flag: `--attach file.pdf`. Repeatable. |
+| Send anything larger than ~20 KB on Windows | Silent fail with `WinError 206`. | Streams via multipart upload. Works up to Gmail's 25 MB cap. |
+| Multiple attachments, HTML body, CC/BCC in one call | You'd hand-build the MIME and hit the same ARG_MAX wall. | Native flags. `--attach` repeats, `--html` toggles, `--cc` / `--bcc` comma-separate. |
+| Preview before sending (high-stakes messages) | None. | `--dry-run` builds the full MIME and shows it without calling the API. |
+| Auth setup | Reuses your `gws` login. | Same. Reuses your `gws` login. No new credentials. |
+
+Three gaps, one tool, ~290 lines of auditable Python. No new auth, no new dependencies, no telemetry.
+
 ### "Can you just send that for me? With the attachment?"
 
 - "Send this proposal PDF to the client we talked about."
